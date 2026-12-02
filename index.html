@@ -186,6 +186,9 @@ main{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 12px;display:flex;flex
 .s-full{flex:0 0 60px!important}
 .s-exit{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;cursor:pointer;place-items:center}
 .s-exit svg{width:22px;height:22px}
+.s-count{position:absolute;top:14px;right:16px;z-index:5;pointer-events:none;padding:4px 11px;border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.4}
+.s-count:empty{display:none}
+body.sl-full .s-count{top:calc(18px + env(safe-area-inset-top,0px));right:calc(70px + env(safe-area-inset-right,0px));font-size:clamp(15px,2.4vh,20px);padding:6px 14px}
 .s-paused{display:none;position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:30;background:rgba(0,0,0,.5);color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;white-space:nowrap;pointer-events:none}
 body.sl-full .s-exit{display:grid}
 body.sl-cover:not(.sl-playing) .s-paused{display:block}
@@ -422,7 +425,7 @@ body[data-screen="quiz"] .tabs,body[data-screen="test"] .tabs{display:none!impor
     <div class="h-foot">
       <button id="home-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ayarlar</button>
       <button id="home-install" type="button" hidden>Telefona yükle</button>
-      <span class="ver">Sürüm 36</span>
+      <span class="ver">Sürüm 37</span>
     </div>
   </div>
 </div>
@@ -515,6 +518,7 @@ body[data-screen="quiz"] .tabs,body[data-screen="test"] .tabs{display:none!impor
           </div>
         </div>
         <div class="dots" id="s-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="s-count" id="s-count" aria-live="polite"></div>
       </div>
     </div>
     <div class="s-bar"><i id="s-bar"></i></div>
@@ -1657,6 +1661,8 @@ function renderSlide() {
   $("s-ar").textContent = it.ar; $("s-mean").textContent = it.tr; richText($("s-note"), it.n || "");
   renderSentence($("s-sent"), it.s || ""); $("s-sent-tr").textContent = it.st || "";
   $("s-dots").style.visibility = it.s ? "" : "hidden";
+  const sc = $("s-count");
+  sc.textContent = !N ? "" : sl.idx <= 0 ? `${N} kelime` : sl.idx > N ? `${N} / ${N}` : `${sl.idx} / ${N}`;
   slFlip(false, true); updateCounter();
 }
 function slRestart() { sl.idx = 0; renderSlide(); }

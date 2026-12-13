@@ -147,6 +147,10 @@ main{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 12px;display:flex;flex
 .units{display:flex;gap:4px;margin:0 auto 6px;width:calc(100% - 36px);max-width:480px;box-sizing:border-box;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;flex:none}
 .unit{flex:1;border:0;background:none;color:var(--muted);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:600;cursor:pointer}
 .unit[aria-pressed="true"]{background:var(--firuze);color:var(--on-firuze)}
+/* beş ünite düğmesi dar telefonda da tek satıra sığsın */
+.unit{white-space:nowrap;min-width:0}
+@media (max-width:420px){.unit{font-size:13px;padding:8px 2px;letter-spacing:-.01em}}
+@media (max-width:350px){.units{width:calc(100% - 20px);gap:2px}.unit{font-size:12px;padding:8px 1px}}
 .unit:focus-visible{outline:3px solid var(--firuze);outline-offset:2px}
 .panel .label{font-size:14px;color:var(--muted);margin:4px 0 -6px}
 .arw{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:1.4em;font-weight:700;line-height:1.5;direction:rtl;unicode-bidi:isolate}
@@ -410,7 +414,7 @@ body[data-screen="quiz"] .tabs,body[data-screen="test"] .tabs{display:none!impor
     <div class="h-logo ar" aria-hidden="true">ع</div>
     <div class="h-ar ar">مِفْتَاحُ العَرَبِيَّةِ</div>
     <h1>Arapça Kelimeler</h1>
-    <p class="h-sub">Miftâhu’l-Arabiyye A2 · 2, 3, 4 ve 5. ünite</p>
+    <p class="h-sub">Miftâhu’l-Arabiyye A2 · 1, 2, 3, 4 ve 5. ünite</p>
     <button class="hbtn learn" id="go-learn" type="button">
       <span class="hb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c2.5-1.3 5.5-1.3 9 .5v13c-3.5-1.8-6.5-1.8-9-.5z"/><path d="M21 5.5c-2.5-1.3-5.5-1.3-9 .5v13c3.5-1.8 6.5-1.8 9-.5z"/></svg></span>
       <span class="hb-tx"><b>Öğrenme</b><small>Kartlar, slayt ve eşleştirme</small></span>
@@ -425,7 +429,7 @@ body[data-screen="quiz"] .tabs,body[data-screen="test"] .tabs{display:none!impor
     <div class="h-foot">
       <button id="home-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ayarlar</button>
       <button id="home-install" type="button" hidden>Telefona yükle</button>
-      <span class="ver">Sürüm 39</span>
+      <span class="ver">Sürüm 40</span>
     </div>
   </div>
 </div>
@@ -447,6 +451,7 @@ body[data-screen="quiz"] .tabs,body[data-screen="test"] .tabs{display:none!impor
 </div>
 
 <div class="units" role="group" aria-label="Ünite">
+  <button class="unit" type="button" data-u="1" aria-pressed="false">1. Ünite</button>
   <button class="unit" type="button" data-u="2" aria-pressed="false">2. Ünite</button>
   <button class="unit" type="button" data-u="3" aria-pressed="false">3. Ünite</button>
   <button class="unit" type="button" data-u="4" aria-pressed="false">4. Ünite</button>
@@ -1245,13 +1250,21 @@ DATA.forEach((d, i) => { if (SENT[i]) { d.s = SENT[i][0]; d.st = SENT[i][1]; } }
 const UNIT_MOVE = {"312": 2, "313": 2, "314": 2, "315": 2, "316": 2, "317": 2, "318": 2, "319": 2, "320": 2, "321": 2, "322": 2, "323": 2, "324": 2, "325": 2, "326": 2, "327": 2, "328": 2, "329": 2, "330": 2, "331": 2, "332": 2, "333": 2, "334": 2, "335": 2, "336": 2, "337": 2, "338": 2, "339": 2, "340": 2, "341": 2, "342": 2, "343": 2, "344": 2, "345": 2, "346": 2, "347": 2, "348": 2, "349": 2, "350": 2, "351": 2, "352": 2, "353": 2, "354": 2, "355": 2, "356": 2, "357": 2, "358": 2, "359": 2, "360": 2, "361": 2, "362": 2, "363": 2, "570": 2, "571": 2, "572": 2, "573": 2, "574": 2, "575": 2, "364": 4, "373": 4, "374": 4, "378": 4, "410": 4, "411": 4, "384": 4, "385": 4, "386": 4, "387": 4, "388": 4, "389": 4, "390": 4, "391": 4, "392": 4, "393": 4, "394": 4, "395": 4, "396": 4, "397": 4, "398": 4, "399": 4, "400": 4, "401": 4, "402": 4};
 const CAT_MOVE = {"572": "ifade", "373": "arap", "374": "arap", "410": "arap", "411": "arap", "384": "arap", "385": "arap", "386": "arap", "387": "arap", "388": "arap", "389": "arap", "390": "kaynak", "391": "kaynak", "392": "kaynak", "393": "kaynak", "394": "kaynak", "395": "kaynak", "396": "kaynak", "397": "kaynak", "398": "kaynak", "399": "kaynak", "400": "kaynak", "401": "kaynak", "402": "kaynak"};
 DATA.forEach((d, i) => { if (UNIT_MOVE[i]) d.u = UNIT_MOVE[i]; if (CAT_MOVE[i]) d.c = CAT_MOVE[i]; });
+// 2. ünite ikiye bölündü:
+// 1. ünite = yaşam: Eskimolar ve Bedeviler (okuma kitabı 1. ünite), seyahat ve hobiler, şehirde yerler, yön ve konum
+// 2. ünite = المَنَاخ: iklim ve hava, coğrafya, takvim ve zaman, sıra sayıları, karşılaştırma, ders notları
+// Fiiller ve ifadeler, örnek cümlelerinin konusuna göre iki üniteye dağıtıldı.
+const UNIT1_CATS = new Set(["eskimo", "gunluk", "sehir", "yon"]);
+const UNIT1_EXTRA = new Set([267, 270, 271, 272, 273, 274, 275, 276, 356, 357, 358, 359, 360, 361, 362, 363, 570, 1036, 1045, 1049, 1054, 548, 549, 571, 572, 1066]);
+DATA.forEach((d, i) => { if (d.u === 2 && (UNIT1_CATS.has(d.c) || UNIT1_EXTRA.has(i))) d.u = 1; });
 const CATS_BY_UNIT = {
-  2: [["all","Hepsi"],["eskimo","Eskimolar"],["iklim","İklim ve hava"],["zaman","Takvim ve zaman"],["fiil","Fiiller"],["cografya","Coğrafya"],["gunluk","Seyahat ve hobiler"],["sayi","Sıra sayıları"],["tafdil","Karşılaştırma"],["ifade","İfadeler"],["sehir","Şehirde yerler"],["yon","Yön ve konum"],["notlar","Ders notları"]],
+  1: [["all","Hepsi"],["eskimo","Eskimolar"],["fiil","Fiiller"],["gunluk","Seyahat ve hobiler"],["ifade","İfadeler"],["sehir","Şehirde yerler"],["yon","Yön ve konum"]],
+  2: [["all","Hepsi"],["iklim","İklim ve hava"],["zaman","Takvim ve zaman"],["fiil","Fiiller"],["cografya","Coğrafya"],["sayi","Sıra sayıları"],["tafdil","Karşılaştırma"],["ifade","İfadeler"],["notlar","Ders notları"]],
   3: [["all","Hepsi"],["eser","Eserler ve yapılar"],["fiil","Fiiller"],["tarih","Yerler ve tarih"],["ulke","Ülkeler"],["sifat","Sıfatlar"],["ifade","İfadeler"],["notlar","Ders notları"]],
   4: [["all","Hepsi"],["hobi","Hobiler"],["kavram","Hobi ve faydaları"],["hobiyer","Hobi yerleri"],["tekno","Teknoloji"],["arap","Arap dünyası"],["kaynak","Kaynaklar ve ürünler"],["fiil","Fiiller"],["sifat","Sıfatlar"],["ifade","İfadeler"],["notlar","Ders notları"]],
   5: [["all","Hepsi"],["carsi","Çarşı ve dükkânlar"],["gida","Yiyecekler"],["esya","Giysi ve eşyalar"],["alis","Alışveriş ve fiyat"],["seyyar","Seyyar satıcı"],["fiil","Fiiller"],["sifat","Sıfatlar"],["ifade","İfadeler"],["kural","Dil bilgisi"]]
 };
-const UNIT_INFO = { 2: { ar: "المَنَاخ", tr: "2. ünite kelimeleri" }, 3: { ar: "الحَضَارَات", tr: "3. ünite kelimeleri" }, 4: { ar: "الهِوَايَات", tr: "4. ünite kelimeleri" }, 5: { ar: "التَّسَوُّق", tr: "5. ünite kelimeleri" } };
+const UNIT_INFO = { 1: { ar: "الأَسْكِيمُو", tr: "1. ünite kelimeleri" }, 2: { ar: "المَنَاخ", tr: "2. ünite kelimeleri" }, 3: { ar: "الحَضَارَات", tr: "3. ünite kelimeleri" }, 4: { ar: "الهِوَايَات", tr: "4. ünite kelimeleri" }, 5: { ar: "التَّسَوُّق", tr: "5. ünite kelimeleri" } };
 const COUNTS = [10, 25, 50, 100, 200, 9999];   // 9999 = hepsi
 const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ICON_BAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -1266,7 +1279,7 @@ function persist() { try { localStorage.setItem(KEY, JSON.stringify(store)); } c
 if (!store.units || typeof store.units !== "object") store.units = {};
 if (!store.units[2] && Array.isArray(store.order)) store.units[2] = { cat: store.cat, order: store.order, pos: store.pos };
 delete store.cat; delete store.order; delete store.pos;
-let unit = [2, 3, 4, 5].includes(store.unit) ? store.unit : 2;
+let unit = [1, 2, 3, 4, 5].includes(store.unit) ? store.unit : 1;
 
 const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[ \u00A0]+[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)*/g;
 function richText(el, text) {
@@ -2352,6 +2365,13 @@ const MATCH_INFO = {
   zit: { ar: "صِلْ بَيْنَ الكَلِمَةِ وَضِدِّهَا", tr: "Her kelimeyi zıt anlamlısıyla eşleştir.", ha: "الكَلِمَة", hb: "ضِدُّهَا" },
   cem: { ar: "صِلْ بَيْنَ المُفْرَدِ وَالجَمْعِ", tr: "Her tekili çoğuluyla eşleştir.", ha: "المُفْرَد", hb: "الجَمْع" }
 };
+// 2. ünitenin eşleştirme çiftlerinden 1. üniteye geçenler (kelimeleri 1. ünitedeki kartlarda olanlar)
+const MATCH_U1 = {
+  muradif: [0, 1, 2, 3, 4, 18, 21, 22, 23, 24, 26, 27, 28, 29, 31, 32, 33, 35, 36, 39, 40, 41, 44, 45, 46, 47, 49, 50, 53, 54, 56, 59, 61, 62, 65, 70, 74, 75, 79, 80, 84, 85, 89, 90, 93, 100, 103, 115, 116, 258, 259, 260, 262],
+  zit: [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 19, 22, 29, 30, 34, 36, 37, 39, 42, 44, 45, 50, 51, 52, 55, 56, 57, 58, 62, 64, 65, 67, 68, 70, 86, 242, 243, 244, 246, 247],
+  cem: [0, 1, 2, 3, 4, 5, 30, 31, 32, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 81, 83, 84, 85, 105, 106, 107, 108, 109, 110, 111, 112, 113, 264, 265, 266]
+};
+Object.keys(MATCH_U1).forEach(t => MATCH_U1[t].forEach(k => { if (MATCH[t][k] && MATCH[t][k][0] === 2) MATCH[t][k][0] = 1; }));
 const PAIR_COLORS = ["#1C9A54", "#2563EB", "#DB2777", "#EA580C", "#7C3AED"];
 if (!store.match || typeof store.match !== "object") store.match = {};
 if (!store.match.pages || typeof store.match.pages !== "object") store.match.pages = {};

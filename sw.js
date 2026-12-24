@@ -1,5 +1,5 @@
 // Uygulama dosyalarını telefona kaydeder, böylece internetsiz de açılır.
-const CACHE = "iklim-kartlari-v41";
+const CACHE = "iklim-kartlari-v42";
 const ASSETS = [
   "./",
   "./index.html",
